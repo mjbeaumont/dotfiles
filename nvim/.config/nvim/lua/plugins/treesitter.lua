@@ -20,6 +20,8 @@ return {
                     "json",
                     "json5",
                     "lua",
+                    "markdown",
+                    "markdown_inline",
                     "php",
                     "prisma",
                     "python",

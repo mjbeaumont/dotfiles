@@ -36,3 +36,21 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
+-- markdown soft wrap; showbreak marks continuation lines so a wrap is
+-- distinguishable from a real newline
+vim.api.nvim_create_autocmd("FileType", {
+    group = general,
+    pattern = { "markdown" },
+    callback = function()
+        vim.opt_local.wrap = true
+        vim.opt_local.linebreak = true
+        vim.opt_local.breakindent = true
+        vim.opt_local.showbreak = "↳ "
+        -- list:-1 hangs wrapped list items under the text; sbr puts showbreak
+        -- in the left margin, ahead of that indent
+        vim.opt_local.breakindentopt = "list:-1,sbr"
+        -- default formatlistpat only matches numbered lists, so list:-1 needs
+        -- the dash/star/plus bullets added for markdown
+        vim.opt_local.formatlistpat = [[^\s*\d\+[\]:.)}\t ]\s*\|^\s*[-*+]\s\+]]
+    end,
+})

@@ -39,6 +39,7 @@ return {
                 { "<leader>d", group = "Debug" },
                 { "<leader>f", group = "Find" },
                 { "<leader>g", group = "Git" },
+                { "<leader>m", group = "Markdown" },
                 { "<leader>o", group = "Open" },
                 { "<leader>t", group = "Test" },
             },
