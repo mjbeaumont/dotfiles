@@ -46,10 +46,16 @@ eval "$(zoxide init zsh --cmd j)"
 # pnpm
 export PNPM_HOME="/Users/MatthewBeaumont/Library/pnpm"
 case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
 
 [ -f ~/.config/.private_env ] && source ~/.config/.private_env
 export PATH="$HOME/.local/bin:$PATH"
+
+# Anchor CLAUDE_PROJECT_DIR at the git root so repo hooks that resolve
+# "$CLAUDE_PROJECT_DIR/..." work when launching `claude` from a subdir.
+claude() {
+  CLAUDE_PROJECT_DIR="$(git rev-parse --show-toplevel 2>/dev/null || pwd)" command claude "$@"
+}
