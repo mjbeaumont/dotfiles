@@ -66,18 +66,9 @@
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true,
-    "tfd-eng@tfd-engineering": true,
-    "datadog@claude-plugins-official": true,
-    "prodeng@claudeai-farmersdog-claude-plugins": true
+    "datadog@claude-plugins-official": true
   },
-  "extraKnownMarketplaces": {
-    "tfd-engineering": {
-      "source": {
-        "source": "github",
-        "repo": "farmersdog/engineering-skills-agents"
-      }
-    }
-  },
+  "extraKnownMarketplaces": {},
   "alwaysThinkingEnabled": true,
   "modelSettings": {
     "claude-opus-5": {
