@@ -1,7 +1,12 @@
 # Personal Profile
 
-See [profile.md](profile.md) for who I am, how I communicate, my writing voice,
-code style, and what to avoid.
+Who I am, how I communicate, my writing voice, code style, and what to avoid:
+
+@profile.md
+
+Working preferences collected from past sessions:
+
+@preferences.md
 
 # Personal Rules
 
