@@ -6,8 +6,10 @@ taps=(
 apps=(
    ansible
    awscli
+   cmake
    docker-compose
-   exa
+   eza
+   fd
    fontconfig
    freetype
    fzf
@@ -15,7 +17,9 @@ apps=(
    ghostscript
    gist
    git
+   gitleaks
    htop
+   httpie
    imagemagick
    jq
    lazydocker
@@ -23,11 +27,14 @@ apps=(
    luajit
    navi
    neovim
+   neovim-remote
    node
    nvm
    python
    ripgrep
-   koekeishiya/formulae/skhd
+   rtk
+   rust
+   asmvik/formulae/skhd
    stow
    stylua
    the_silver_searcher
@@ -39,7 +46,7 @@ apps=(
    tree-sitter-cli
    webp
    wget
-   koekeishiya/formulae/yabai
+   asmvik/formulae/yabai
    zoxide
    zsh
    zsh-vi-mode

@@ -10,6 +10,7 @@ apps=(
     font-victor-mono
     font-fira-code
     font-fontawesome
+    font-hack-nerd-font
     google-chrome
     insomnia
     karabiner-elements
