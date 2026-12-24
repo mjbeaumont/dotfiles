@@ -1,3 +1,5 @@
+local border = require("core/lsp/border")
+
 local M = {}
 
 M.setup = function()
@@ -59,10 +61,10 @@ M.setup = function()
                 vim.lsp.buf.declaration()
             end)
             map("n", "gs", function()
-                vim.lsp.buf.signature_help()
+                vim.lsp.buf.signature_help({ border = border })
             end)
             map("n", "K", function()
-                vim.lsp.buf.hover()
+                vim.lsp.buf.hover({ border = border })
             end)
             -- Standard keymaps
             map("n", "<leader>rn", vim.lsp.buf.rename)
