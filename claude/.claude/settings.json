@@ -7,6 +7,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
       {
@@ -64,8 +65,7 @@
   },
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": true,
-    "security-guidance@claude-plugins-official": true,
-    "datadog@claude-plugins-official": true
+    "security-guidance@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {},
   "alwaysThinkingEnabled": true,
@@ -75,9 +75,8 @@
     }
   },
   "promptSuggestionEnabled": false,
-  "tui": "fullscreen",
   "awaySummaryEnabled": false,
+  "tui": "fullscreen",
   "editorMode": "vim",
-  "skipAutoPermissionPrompt": true,
-  "model": "opus"
+  "skipAutoPermissionPrompt": true
 }
