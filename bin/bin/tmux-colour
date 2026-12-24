@@ -2,4 +2,4 @@
 
 currentcolor="colour154"
 
-echo "#[fg=colour232,bg=$currentcolor,nobold,nounderscore,noitalics] #{?client_prefix, ,} #S #[fg=$currentcolor,bg=colour238]"
+echo "#[fg=colour232,bg=$currentcolor,nobold,nounderscore,noitalics] #{?client_prefix, ,} #S #[fg=$currentcolor,bg=colour238]"
