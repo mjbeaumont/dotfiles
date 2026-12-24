@@ -20,7 +20,6 @@ alias ta="t a -t"
 alias test_stripe_webhooks="~/test_stripe_webhooks.sh"
 alias tls="t ls"
 alias tn="t new -t"
-alias tx="tmuxinator"
 alias vim=nvim
 alias vimc="nvim ~/.config/nvim/init.vim"
 alias vimgolf="docker run --rm -it -e "key=YOUR_VIMGOLF_KEY" hettomei/vimgolf"

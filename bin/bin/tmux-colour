@@ -1,5 +1,8 @@
 #!/bin/bash
 
-currentcolor="colour154"
+# Light colours only, since the text on top is near-black.
+palette=(154 81 222 213 114 209 147 80 180 203)
+hash=$(printf '%s' "$1" | cksum | cut -d' ' -f1)
+currentcolor="colour${palette[hash % ${#palette[@]}]}"
 
 echo "#[fg=colour232,bg=$currentcolor,nobold,nounderscore,noitalics] #{?client_prefix, ,} #S #[fg=$currentcolor,bg=colour238]"

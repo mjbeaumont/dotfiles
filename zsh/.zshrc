@@ -28,6 +28,9 @@ function zvm_after_init() {
 
   # shortcut to accept zsh autosuggest
   bindkey "^ " autosuggest-accept
+
+  # zsh-vi-mode resets keymaps when it starts, so load these again
+  source $ZSH_CUSTOM/keybindings.zsh
   
   # initialize fzf
   [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh

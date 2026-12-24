@@ -1,28 +1,120 @@
 #!/usr/bin/env bash
+#
+# Pick a project and switch to its tmux session, creating it if needed.
+#
+#   tmux-sessionizer          choose from open sessions and project folders
+#   tmux-sessionizer <path>   go straight to a folder
+#
+# Machine-specific settings live outside the repo, in ~/.config/tmux-projects:
+#   _roots      folders to list, one per line, globs allowed (~/Code/*)
+#   <session>   optional commands for one project: server="..." services="..."
 
-if [[ $# -eq 1 ]]; then
-    selected=$1
-else
-    selected=$(find ~/.dotfiles ~/Code/TFD ~/Code/bwd -mindepth 1 -maxdepth 1 -type d | fzf)
-fi
+config_dir=${TMUX_PROJECTS_DIR:-$HOME/.config/tmux-projects}
 
-if [[ -z $selected ]]; then
-    exit 0
-fi
+main() {
+    local choice kind value
 
-selected_name=$(basename "$selected" | tr . _)
-tmux_running=$(pgrep tmux)
-if [[ -z $TMUX ]] && [[ -z $tmux_running ]]; then
-    tmux new-session -s $selected_name -c $selected
-    exit 0
-fi
+    if [[ $# -gt 0 ]]; then
+        value=$(cd "$1" 2>/dev/null && pwd) || { echo "No such folder: $1" >&2; exit 1; }
+        open_project "$value"
+        return
+    fi
 
-if ! tmux has-session -t $selected_name 2> /dev/null; then
-    tmux new-session -ds $selected_name -c $selected
-fi
+    choice=$({ list_sessions; list_projects; } |
+        fzf --delimiter='\t' --with-nth=3 --prompt='project> ') || exit 0
+    IFS=$'\t' read -r kind value _ <<<"$choice"
 
-if [[ -z $TMUX ]]; then
-    tmux attach-session -t $selected_name
-else
-    tmux switch-client -t $selected_name
-fi
+    if [[ $kind == session ]]; then
+        go_to "$value"
+    else
+        open_project "$value"
+    fi
+}
+
+list_sessions() {
+    tmux list-sessions -F $'session\t#{session_name}\t* #{session_name}' 2>/dev/null
+}
+
+list_projects() {
+    local open line dir label
+    open=$(tmux list-sessions -F '#{session_path}' 2>/dev/null)
+
+    project_roots | while IFS= read -r line || [[ -n $line ]]; do
+        [[ -z $line || $line == \#* ]] && continue
+        line=${line/#\~/$HOME}
+        # Unquoted so globs expand. The empty IFS keeps spaces intact.
+        IFS=
+        for dir in $line; do
+            dir=${dir%/}
+            [[ -d $dir ]] || continue
+            grep -qxF -- "$dir" <<<"$open" && continue
+            label=$dir
+            [[ $dir == "$HOME"/* ]] && label="~${dir#"$HOME"}"
+            printf 'project\t%s\t  %s\n' "$dir" "$label"
+        done
+    done
+}
+
+project_roots() {
+    if [[ -f $config_dir/_roots ]]; then
+        cat "$config_dir/_roots"
+    else
+        printf '%s\n' '~/dotfiles' '~/Code/*'
+    fi
+}
+
+open_project() {
+    local dir=$1 name
+    name=$(session_name "$(basename "$dir")")
+
+    # Two folders can share a name. Tell them apart by their parent folder.
+    if tmux has-session -t "=$name" 2>/dev/null &&
+        [[ $(tmux display-message -p -t "=$name:" '#{session_path}') != "$dir" ]]; then
+        name=$(session_name "$(basename "$(dirname "$dir")")-$name")
+    fi
+
+    tmux has-session -t "=$name" 2>/dev/null || create_session "$name" "$dir"
+    go_to "$name"
+}
+
+session_name() {
+    printf '%s' "$1" | tr '.: ' '___'
+}
+
+create_session() {
+    local name=$1 dir=$2 server='' services='' setup='' code terminal agent pane
+    [[ -f $config_dir/$name ]] && source "$config_dir/$name"
+    [[ -f $dir/.nvmrc ]] && setup='nvm use; '
+
+    code=$(tmux new-session -dP -F '#{pane_id}' -s "$name" -n code -c "$dir")
+    terminal=$(tmux new-window -dP -F '#{pane_id}' -t "=$name:" -n terminal -c "$dir")
+    agent=$(tmux new-window -dP -F '#{pane_id}' -t "=$name:" -n agent -c "$dir")
+
+    run "$code" "${setup}nvim"
+    [[ -n $setup ]] && run "$terminal" 'nvm use'
+    run "$agent" "${setup}claude"
+
+    if [[ -n $server || -n $services ]]; then
+        pane=$(tmux new-window -dP -F '#{pane_id}' -t "=$name:" -n server -c "$dir")
+        run "$pane" "$setup${server:-$services}"
+        if [[ -n $server && -n $services ]]; then
+            pane=$(tmux split-window -dbP -F '#{pane_id}' -t "$pane" -c "$dir")
+            run "$pane" "$services"
+        fi
+    fi
+}
+
+run() {
+    tmux send-keys -t "$1" -l "$2"
+    tmux send-keys -t "$1" Enter
+}
+
+go_to() {
+    if [[ -n $TMUX ]]; then
+        tmux switch-client -t "=$1"
+    else
+        tmux attach-session -t "=$1"
+    fi
+}
+
+main "$@"

@@ -40,7 +40,6 @@ apps=(
    the_silver_searcher
    tldr
    tmux
-   tmuxinator
    tree
    tree-sitter
    tree-sitter-cli
