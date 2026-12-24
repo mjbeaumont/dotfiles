@@ -8,5 +8,6 @@ vim.lsp.enable("oxlint")
 vim.lsp.enable("oxfmt")
 vim.lsp.enable("jsonls")
 vim.lsp.enable("yamlls")
-vim.lsp.enable("pylsp")
+vim.lsp.enable("basedpyright")
+vim.lsp.enable("ruff")
 

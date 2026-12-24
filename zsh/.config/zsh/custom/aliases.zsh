@@ -28,3 +28,6 @@ alias ryr="yabai --restart-service"
 alias ry="reset-yabai-spaces && yabai -m rule --apply"
 alias chromedebug="/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222 --user-data-dir=/tmp/chrome-debug"
 alias rmnm="find . -name 'node_modules' -type d -prune -exec rm -rf '{}' +"
+
+# ag is unmaintained (2018); rg is its successor. See note on flag differences.
+alias ag='rg'

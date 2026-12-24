@@ -1,7 +1,7 @@
 export PATH=/opt/homebrew/bin:$HOME/bin:/usr/local/bin:$PATH
 export NVM_DIR="$HOME/.nvm"
-export FZF_CTRL_T_COMMAND='ag -l --nocolor --hidden  -g ""'
-export FZF_DEFAULT_COMMAND='ag -l --nocolor --hidden  -g ""'
+export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git'
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
 # Lazy-load NVM for faster shell startup
 # NVM is slow (~400ms), so we only load it when you actually use node/npm/npx/nvm
