@@ -1,3 +1,4 @@
+-- `vim` is left out: Neovim bundles a newer parser, and nvim-highlite's queries need it.
 local ensure_installed = {
     "bash",
     "dockerfile",
@@ -20,7 +21,6 @@ local ensure_installed = {
     "todotxt",
     "tsx",
     "typescript",
-    "vim",
     "vue",
     "yaml",
 }
@@ -102,6 +102,10 @@ return {
     -- Context at top of screen
     {
         "nvim-treesitter/nvim-treesitter-context",
+        init = function()
+            -- The plugin's vim query doesn't fit Neovim's bundled vim parser.
+            vim.treesitter.query.set("vim", "context", "")
+        end,
         opts = {
             max_lines = 3,
         },
