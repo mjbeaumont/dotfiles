@@ -107,6 +107,7 @@ return {
             "<leader>gy",
             function()
                 Snacks.gitbrowse.open({
+                    branch = "main",
                     open = function(url)
                         vim.fn.setreg("+", url)
                         Snacks.notifier("Yanked URL to clipboard:" .. url, vim.log.levels.INFO)
@@ -118,7 +119,7 @@ return {
         {
             "<leader>go",
             function()
-                Snacks.gitbrowse()
+                Snacks.gitbrowse({ branch = "main" })
             end,
             desc = "Open file/line on Github",
         },

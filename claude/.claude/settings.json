@@ -2,7 +2,7 @@
   "env": {
     "CLAUDE_CODE_DISABLE_1M_CONTEXT": "1",
     "CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING": "1",
-    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": 250000
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "250000"
   },
   "permissions": {
     "defaultMode": "auto"
@@ -16,6 +16,15 @@
           {
             "type": "command",
             "command": "$HOME/.claude/hooks/inject-pr-voice.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "rtk hook claude"
           }
         ]
       }
@@ -57,18 +66,17 @@
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": true,
     "security-guidance@claude-plugins-official": true,
-    "tfd-eng@tfd-engineering": true
+    "datadog@claude-plugins-official": true
   },
-  "extraKnownMarketplaces": {
-    "tfd-engineering": {
-      "source": {
-        "source": "github",
-        "repo": "farmersdog/engineering-skills-agents"
-      }
+  "extraKnownMarketplaces": {},
+  "alwaysThinkingEnabled": true,
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "high"
     }
   },
-  "alwaysThinkingEnabled": true,
   "promptSuggestionEnabled": false,
+  "tui": "fullscreen",
   "editorMode": "vim",
   "skipAutoPermissionPrompt": true
 }

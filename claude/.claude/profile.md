@@ -18,8 +18,10 @@ privacy compliance, and experimentation infrastructure.
 
 ## Domains & Expertise
 
-See [domains.md](domains.md) for my calibrated expertise breakdown per domain —
-use to tune explanation depth and know where to scaffold vs. where to be terse.
+My calibrated expertise breakdown per domain. Use it to tune explanation depth
+and know where to scaffold vs. where to be terse:
+
+@domains.md
 
 ## How I Work
 
