@@ -31,11 +31,11 @@ termcolors() {
 }
 
 gf_code() {
-   rg -l "$1" | fzf | xargs nvim
+   rg -l -0 -e "$1" | fzf --read0 --print0 | xargs -0 -o nvim --
 }
 
 gfh_code() {
-   rg -uu -l "$1" | fzf | xargs nvim
+   rg -uu -l -0 -e "$1" | fzf --read0 --print0 | xargs -0 -o nvim --
 }
 
 function ecrlogin(){
