@@ -78,27 +78,29 @@ open_project() {
 }
 
 session_name() {
-    printf '%s' "$1" | tr '.: ' '___'
+    printf '%s' "$1" | LC_ALL=C tr -c 'A-Za-z0-9_-' '_'
 }
 
 create_session() {
     local name=$1 dir=$2 server='' services='' setup='' code terminal agent pane
+    # tmux expands #(command) in paths, so escape every #
+    local tmux_dir=${dir//\#/##}
     [[ -f $config_dir/$name ]] && source "$config_dir/$name"
     [[ -f $dir/.nvmrc ]] && setup='nvm use; '
 
-    code=$(tmux new-session -dP -F '#{pane_id}' -s "$name" -n code -c "$dir")
-    terminal=$(tmux new-window -dP -F '#{pane_id}' -t "=$name:" -n terminal -c "$dir")
-    agent=$(tmux new-window -dP -F '#{pane_id}' -t "=$name:" -n agent -c "$dir")
+    code=$(tmux new-session -dP -F '#{pane_id}' -s "$name" -n code -c "$tmux_dir")
+    terminal=$(tmux new-window -dP -F '#{pane_id}' -t "=$name:" -n terminal -c "$tmux_dir")
+    agent=$(tmux new-window -dP -F '#{pane_id}' -t "=$name:" -n agent -c "$tmux_dir")
 
     run "$code" "${setup}nvim"
     [[ -n $setup ]] && run "$terminal" 'nvm use'
     run "$agent" "${setup}claude"
 
     if [[ -n $server || -n $services ]]; then
-        pane=$(tmux new-window -dP -F '#{pane_id}' -t "=$name:" -n server -c "$dir")
+        pane=$(tmux new-window -dP -F '#{pane_id}' -t "=$name:" -n server -c "$tmux_dir")
         run "$pane" "$setup${server:-$services}"
         if [[ -n $server && -n $services ]]; then
-            pane=$(tmux split-window -dbP -F '#{pane_id}' -t "$pane" -c "$dir")
+            pane=$(tmux split-window -dbP -F '#{pane_id}' -t "$pane" -c "$tmux_dir")
             run "$pane" "$services"
         fi
     fi
